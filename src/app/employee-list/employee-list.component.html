@@ -1,0 +1,22 @@
+<h2>Employee List</h2>
+
+<form [formGroup]="employeeForm">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email Id</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="employees">
+      <tr *ngFor="let emp of employees.controls; let i = index" [formGroupName]="i">
+        <td>{{ emp.get('id')?.value }}</td>
+        <td>{{ emp.get('firstname')?.value }}</td>
+        <td>{{ emp.get('lastname')?.value }}</td>
+        <td>{{ emp.get('emailId')?.value }}</td>
+      </tr>
+    </tbody>
+  </table>
+</form>
